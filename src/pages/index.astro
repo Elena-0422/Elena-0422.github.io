@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const displayName = 'Dohyeon Kim';
+const tagline = '웹에 나만의 생각, 작업, 기록을 차분히 쌓아가는 개인 홈페이지입니다.';
+
+const sections = [
+	{
+		title: 'About',
+		description: '나를 소개하고 관심사, 일하는 방식, 배워가는 것들을 정리할 공간입니다.',
+	},
+	{
+		title: 'Projects',
+		description: '완성한 작업과 만드는 중인 프로젝트를 모아 보여줄 공간입니다.',
+	},
+	{
+		title: 'Posts',
+		description: '짧은 메모부터 긴 글까지 꾸준히 기록할 블로그 공간입니다.',
+	},
+];
+---
+
+<Layout>
+	<main class="home">
+		<section class="hero" aria-labelledby="page-title">
+			<p class="eyebrow">Personal Website</p>
+			<h1 id="page-title">{displayName}</h1>
+			<p class="tagline">{tagline}</p>
+		</section>
+
+		<section class="next-sections" aria-labelledby="next-sections-title">
+			<div class="section-heading">
+				<p class="eyebrow">Next</p>
+				<h2 id="next-sections-title">앞으로 채워갈 공간</h2>
+			</div>
+
+			<div class="section-grid">
+				{
+					sections.map((section) => (
+						<article class="section-card">
+							<h3>{section.title}</h3>
+							<p>{section.description}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<style>
+	:global(body) {
+		background: #ffffff;
+		color: #171717;
+		font-family:
+			Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, 'Apple SD Gothic Neo',
+			'Malgun Gothic', sans-serif;
+	}
+
+	.home {
+		width: min(100% - 40px, 1040px);
+		margin: 0 auto;
+		padding: 96px 0 88px;
+	}
+
+	.hero {
+		max-width: 760px;
+		padding: 56px 0 72px;
+	}
+
+	.eyebrow {
+		margin: 0 0 18px;
+		color: #6b7280;
+		font-size: 14px;
+		font-weight: 700;
+		letter-spacing: 0;
+		text-transform: uppercase;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		margin-bottom: 24px;
+		font-size: clamp(56px, 11vw, 112px);
+		line-height: 0.95;
+		letter-spacing: 0;
+	}
+
+	.tagline {
+		max-width: 680px;
+		margin-bottom: 0;
+		color: #3f3f46;
+		font-size: 22px;
+		line-height: 1.65;
+	}
+
+	.next-sections {
+		border-top: 1px solid #e5e7eb;
+		padding-top: 48px;
+	}
+
+	.section-heading {
+		margin-bottom: 28px;
+	}
+
+	h2 {
+		margin-bottom: 0;
+		font-size: 32px;
+		line-height: 1.2;
+		letter-spacing: 0;
+	}
+
+	.section-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 18px;
+	}
+
+	.section-card {
+		min-height: 180px;
+		border: 1px solid #e5e7eb;
+		border-radius: 8px;
+		padding: 24px;
+		background: #ffffff;
+	}
+
+	h3 {
+		margin-bottom: 14px;
+		font-size: 22px;
+		line-height: 1.25;
+		letter-spacing: 0;
+	}
+
+	.section-card p {
+		margin-bottom: 0;
+		color: #52525b;
+		font-size: 16px;
+		line-height: 1.7;
+	}
+
+	@media (max-width: 760px) {
+		.home {
+			width: min(100% - 32px, 1040px);
+			padding: 56px 0 64px;
+		}
+
+		.hero {
+			padding: 32px 0 56px;
+		}
+
+		h1 {
+			font-size: 56px;
+		}
+
+		.tagline {
+			font-size: 19px;
+		}
+
+		.section-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
